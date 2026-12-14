@@ -80,3 +80,11 @@ payload:
 python3 mac/vless_to_mihomo.py "vless://<your-link-1>" "vless://<your-link-2>" -o my_nodes.yaml
 ./mac/import_yaml_mac.sh my_nodes.yaml 192.168.0.1:5555
 ```
+
+---
+
+## 五、`2333` 与 `9088` 共存与日常建议
+
+- **端口独立、互不冲突**：UFI-TOOLS（`2333`）与 Mihomo 独立控制台（`9088`）为两个独立服务，可放心同时运行，不影响网速或透明代理；如不需要锁频/短信/信号监测功能，也可随时停止 `2333` 略微省电。
+- **及时修改默认口令**：建议修改 `2333`（默认 `admin`）与 `9088`（默认 `2007`）的登录口令，避免同局域网设备误操作。
+- **机身小屏还原命令**：若调试后机身屏幕字体过小，执行 `adb -s 192.168.0.1:5555 shell "wm size reset; wm density reset"` 即可恢复出厂 `240x240 / 160 dpi`。
