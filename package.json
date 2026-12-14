@@ -1,0 +1,8 @@
+{
+  "name":"wu138di-global-tools",
+  "version":"1.1.0-alpha.2",
+  "private":true,
+  "description":"Independent device management engine and ADB deployment tools",
+  "scripts":{"test":"cd standalone && go test ./... && node test-frontend.mjs","build":"python standalone/build.py --host"},
+  "devDependencies":{"linkedom":"0.18.12"}
+}
